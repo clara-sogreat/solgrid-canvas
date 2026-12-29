@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/logo.svg" width="96" alt="">
+
 # SolGrid Canvas
 
 **开源的无限画布，和你自己的 Agent 一起做视频和动画。**<br>

@@ -6,6 +6,8 @@ Notable changes to SolGrid Canvas. The Chinese file has the full detail for 0.5.
 
 ## Unreleased
 
++ [Changed] SolGrid Canvas has its own logo: the SolGrid star set into a sheet of canvas. It replaces the original project's triangle in the top bar, the browser tab and the README.
+
 ## 0.6.2 - 2026-12-25
 
 + [Fixed] Security: a web page on another port of your computer could start a paid generation, or approve one, while you were signed in to the canvas. The daemon now accepts changes only from the canvas's own address.

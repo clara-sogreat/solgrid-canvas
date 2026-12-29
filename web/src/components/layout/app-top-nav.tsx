@@ -3,6 +3,7 @@ import { Button, Tooltip } from "antd";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
+import logo from "@/assets/logo.svg";
 import { navigationTools, type NavigationToolSlug } from "@/constant/navigation-tools";
 import { AppConfigModal } from "@/components/layout/app-config-modal";
 import { MobileNavDrawer } from "@/components/layout/mobile-nav-drawer";
@@ -29,10 +30,10 @@ export function AppTopNav() {
                         <div className="flex min-w-0 items-center">
                             <Link to="/" className="flex h-full shrink-0 items-center gap-2 text-sm font-semibold leading-none tracking-tight text-fg-strong transition hover:text-fg-secondary dark:text-fg-strong dark:hover:text-fg-secondary">
                                 <span
-                                    className="size-5 shrink-0 bg-current"
+                                    className="size-5.5 shrink-0 bg-current dark:bg-logo"
                                     style={{
-                                        mask: "url(/logo.svg) center / contain no-repeat",
-                                        WebkitMask: "url(/logo.svg) center / contain no-repeat",
+                                        mask: `url("${logo}") center / contain no-repeat`,
+                                        WebkitMask: `url("${logo}") center / contain no-repeat`,
                                     }}
                                 />
                                 <span className="text-base font-medium">{t("meta.title")}</span>
