@@ -3112,11 +3112,11 @@ function InfiniteCanvasPage() {
         [finishGenerationRequest, message, projectId, startGenerationRequest], // eslint-disable-line react-hooks/exhaustive-deps -- callback intentionally reads refs/stable helpers
     );
 
-    // 没有默认模型，多半是还没装 CLI 或没登录：说清原因，并打开写着安装命令的面板
+    // 没有默认模型，多半是还没装 CLI 或没登录：说清原因，并打开能解决它的面板
     const warnNoModel = useCallback(async () => {
         const problem = await findSetupProblem();
         message.warning(t(problem ? `canvas.projectPage.setup.${problem}` : "canvas.projectPage.noDefaultModel"));
-        useConfigStore.getState().openConfigDialog(false, "channels");
+        useConfigStore.getState().openConfigDialog(false, problem ? "channels" : "preferences");
     }, [message, t]);
 
     const maskEditImageNode = useCallback(
@@ -3244,7 +3244,7 @@ function InfiniteCanvasPage() {
             setDialogNodeId(childId);
             await runSolgridGeneration(childNode, "image", prompt, { provider, endpoint }, { references: node.metadata?.storageKey ? [node.metadata.storageKey] : [], count: 1 });
         },
-        [message, runSolgridGeneration, t, warnNoModel],
+        [runSolgridGeneration, warnNoModel],
     );
 
     const handleFontSizeChange = useCallback((nodeId: string, fontSize: number) => {

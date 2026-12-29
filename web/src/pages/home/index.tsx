@@ -53,12 +53,12 @@ export default function IndexPage() {
                         </Button>
                     </div>
                     {problem ? (
-                        <p className="mt-6 text-sm text-fg-muted">
+                        <div className="mt-6 text-sm text-fg-muted">
                             {t(`home.setup.${problem}`)}
                             <Button type="link" size="small" onClick={() => openConfigDialog(false, "channels")}>
                                 {t("home.setup.action")}
                             </Button>
-                        </p>
+                        </div>
                     ) : null}
                 </div>
             </section>

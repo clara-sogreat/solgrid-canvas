@@ -760,12 +760,12 @@ export default {
             "agentCurrentContent": "Current node content (may be rewritten):\n{{content}}",
             "agentTextTimeout": "Agent did not write back within 3 minutes; check the conversation for errors",
             "agentTextFailed": "Text generation failed",
-            "noDefaultImageModel": "No default image model yet. Choose one in Settings → Channels.",
+            "noDefaultImageModel": "No default image model yet. Choose one in Settings → Preferences.",
             "setup": {
                 "cliMissing": "The SolGrid CLI is not installed yet. Install it and sign in to generate.",
                 "unavailable": "Could not load models from SolGrid. You may not be signed in."
             },
-            "noDefaultModel": "No default model yet. Choose one in Settings → Providers or select one on the node.",
+            "noDefaultModel": "No default model yet. Choose one in Settings → Preferences or select one on the node.",
             "generationFailedStatus": "Generation failed ({{status}})",
             "noOutputs": "The platform did not return any outputs",
             "referenceNotSaved": "The reference image could not be saved as a local asset. Upload it again.",

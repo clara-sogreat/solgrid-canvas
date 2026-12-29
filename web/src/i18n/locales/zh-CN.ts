@@ -760,12 +760,12 @@ export default {
             "agentCurrentContent": "节点当前内容（可供改写）：\n{{content}}",
             "agentTextTimeout": "Agent 未在 3 分钟内写回文本，请检查对话是否报错",
             "agentTextFailed": "文本生成失败",
-            "noDefaultImageModel": "还没有默认生图模型：请到设置 → 渠道 里选一个",
+            "noDefaultImageModel": "还没有默认生图模型：请到设置 → 偏好设置 里选一个",
             "setup": {
                 "cliMissing": "还没有安装 SolGrid CLI，装好并登录后才能生成",
                 "unavailable": "没能从 SolGrid 读取模型，可能还没有登录"
             },
-            "noDefaultModel": "还没有默认模型：请到设置 → 渠道 里选一个，或在节点上单独选择",
+            "noDefaultModel": "还没有默认模型：请到设置 → 偏好设置 里选一个，或在节点上单独选择",
             "generationFailedStatus": "生成失败（{{status}}）",
             "noOutputs": "平台没有返回产物",
             "referenceNotSaved": "参考图无法保存为本地资产，请重新上传",

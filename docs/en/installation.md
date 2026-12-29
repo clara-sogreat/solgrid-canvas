@@ -31,7 +31,7 @@ npm i -g @solgridai/cli
 solgrid login
 ```
 
-`solgrid login` opens a browser. Then open **Settings → Providers** in the canvas and choose a default image and video model.
+`solgrid login` opens a browser. Then open **Settings → Preferences** in the canvas and choose a default image and video model.
 
 ## Let your agent search for videos and data
 
