@@ -46,12 +46,16 @@ The first start takes about a minute, then the canvas opens at http://127.0.0.1:
 
 For a more intuitive look at a canvas project, import the [example project](https://github.com/solgridai/solgrid-canvas/raw/refs/heads/main/web/public/examples/orveil.zip).
 
-**To generate images, video and audio,** you need a [SolGrid](https://solgrid.ai) account with a balance:
+**To generate images, video and audio,** also install the SolGrid CLI and sign in to a [SolGrid](https://solgrid.ai) account with a balance. The canvas cannot generate on its own:
 
 ```bash
 npm i -g @solgridai/cli
 solgrid login
 ```
+
+**To let your agent search TikTok and YouTube, or look up other data,** give it the SolGrid skill too. Send it this:
+
+> Install the SolGrid skill by following https://solgrid.ai/SKILL.md.
 
 **To redo part of a video,** also install ffmpeg. `npm run doctor` tells you what is missing.
 

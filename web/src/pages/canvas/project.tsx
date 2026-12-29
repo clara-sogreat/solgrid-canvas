@@ -5,7 +5,7 @@ import { Eye } from "lucide-react";
 import { saveAs } from "file-saver";
 import { useTranslation } from "react-i18next";
 
-import { cancelRun, createRun, listCatalog, listRuns, waitRun, type SolgridOutput, type SolgridRun } from "@/services/api/solgrid";
+import { cancelRun, createRun, findSetupProblem, listCatalog, listRuns, waitRun, type SolgridOutput, type SolgridRun } from "@/services/api/solgrid";
 import { estimateSpark, findToolPrice } from "@/lib/canvas/solgrid-cost";
 import { parseRawBodyText, rawBodyEstimateInputs } from "@/lib/canvas/solgrid-raw-body";
 import { daemonApi } from "@/services/api/daemon";
@@ -3112,6 +3112,13 @@ function InfiniteCanvasPage() {
         [finishGenerationRequest, message, projectId, startGenerationRequest], // eslint-disable-line react-hooks/exhaustive-deps -- callback intentionally reads refs/stable helpers
     );
 
+    // 没有默认模型，多半是还没装 CLI 或没登录：说清原因，并打开写着安装命令的面板
+    const warnNoModel = useCallback(async () => {
+        const problem = await findSetupProblem();
+        message.warning(t(problem ? `canvas.projectPage.setup.${problem}` : "canvas.projectPage.noDefaultModel"));
+        useConfigStore.getState().openConfigDialog(false, "channels");
+    }, [message, t]);
+
     const maskEditImageNode = useCallback(
         async (node: CanvasNodeData, payload: CanvasImageMaskEditPayload) => {
             if (!node.metadata?.content) return;
@@ -3125,7 +3132,7 @@ function InfiniteCanvasPage() {
             const provider = node.metadata?.provider || runtimeConfig.defaultImageTool?.provider;
             const endpoint = node.metadata?.endpoint || runtimeConfig.defaultImageTool?.endpoint;
             if (payload.generate && (!provider || !endpoint)) {
-                message.warning(t("canvas.projectPage.noDefaultModel"));
+                void warnNoModel();
                 return;
             }
             // 反馈 #6：局部重绘必须沿用原图像素尺寸，掩膜坐标才能一一对应
@@ -3176,7 +3183,7 @@ function InfiniteCanvasPage() {
                 }
             }
         },
-        [message, runSolgridGeneration, t],
+        [message, runSolgridGeneration, t, warnNoModel],
     );
 
     const upscaleImageNode = useCallback(async (node: CanvasNodeData, params: CanvasImageUpscaleParams) => {
@@ -3215,7 +3222,7 @@ function InfiniteCanvasPage() {
             const provider = node.metadata?.provider || runtimeConfig.defaultImageTool?.provider;
             const endpoint = node.metadata?.endpoint || runtimeConfig.defaultImageTool?.endpoint;
             if (!provider || !endpoint) {
-                message.warning(t("canvas.projectPage.noDefaultModel"));
+                void warnNoModel();
                 return;
             }
             setAngleNodeId(null);
@@ -3237,7 +3244,7 @@ function InfiniteCanvasPage() {
             setDialogNodeId(childId);
             await runSolgridGeneration(childNode, "image", prompt, { provider, endpoint }, { references: node.metadata?.storageKey ? [node.metadata.storageKey] : [], count: 1 });
         },
-        [message, runSolgridGeneration, t],
+        [message, runSolgridGeneration, t, warnNoModel],
     );
 
     const handleFontSizeChange = useCallback((nodeId: string, fontSize: number) => {
@@ -3494,7 +3501,7 @@ function InfiniteCanvasPage() {
                 const fallback = mode === "video" ? config.defaultVideoTool : mode === "audio" ? config.defaultAudioTool : config.defaultImageTool;
                 const tool = own ?? (fallback ? { provider: fallback.provider, endpoint: fallback.endpoint } : null);
                 if (!tool) {
-                message.warning(t("canvas.projectPage.noDefaultModel"));
+                void warnNoModel();
                     return;
                 }
                 // 「已有内容 + 新建节点」：新建一个同类型空节点承接结果，源节点继续作为参考/提示

@@ -6,6 +6,12 @@ Notable changes to SolGrid Canvas. The Chinese file has the full detail for 0.5.
 
 ## Unreleased
 
++ [Fixed] Generating without the solgrid CLI, or without signing in, now says which step is missing and opens the panel with the commands. It used to say only that there was no default model.
+
++ [Added] The home page and `npm start` remind you to install the solgrid CLI and sign in before generating.
+
++ [Docs] The setup guides now include the SolGrid skill, which an agent needs to search TikTok and YouTube.
+
 ## 0.6.2 - 2026-12-25
 
 + [Fixed] Security: a web page on another port of your computer could start a paid generation, or approve one, while you were signed in to the canvas. The daemon now accepts changes only from the canvas's own address.

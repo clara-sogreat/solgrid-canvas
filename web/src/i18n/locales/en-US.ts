@@ -761,7 +761,11 @@ export default {
             "agentTextTimeout": "Agent did not write back within 3 minutes; check the conversation for errors",
             "agentTextFailed": "Text generation failed",
             "noDefaultImageModel": "No default image model yet. Choose one in Settings → Channels.",
-            "noDefaultModel": "No default model yet. Choose one in Settings → Channels or select one on the node.",
+            "setup": {
+                "cliMissing": "The SolGrid CLI is not installed yet. Install it and sign in to generate.",
+                "unavailable": "Could not load models from SolGrid. You may not be signed in."
+            },
+            "noDefaultModel": "No default model yet. Choose one in Settings → Providers or select one on the node.",
             "generationFailedStatus": "Generation failed ({{status}})",
             "noOutputs": "The platform did not return any outputs",
             "referenceNotSaved": "The reference image could not be saved as a local asset. Upload it again.",
@@ -1020,6 +1024,11 @@ export default {
         "description": "Generate, connect, and reshape <content>images, text, and graphics</content> in <canvas>SolGrid Canvas</canvas> to turn one-off generations into a continuous creative process.",
         "start": "Get started",
         "openCanvas": "Open canvas",
+        "setup": {
+            "cliMissing": "To generate images and video, install the SolGrid CLI and sign in.",
+            "unavailable": "Could not load models from SolGrid. You may not be signed in.",
+            "action": "Show steps"
+        },
         "showcaseTitle": "Keep every great result",
         "showcaseDescription": "Save reliable prompts, visual references, and generated images so your next creation starts from proven ideas.",
         "viewPrompts": "View prompt library"
