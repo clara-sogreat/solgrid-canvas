@@ -760,8 +760,12 @@ export default {
             "agentCurrentContent": "节点当前内容（可供改写）：\n{{content}}",
             "agentTextTimeout": "Agent 未在 3 分钟内写回文本，请检查对话是否报错",
             "agentTextFailed": "文本生成失败",
-            "noDefaultImageModel": "还没有默认生图模型：请到设置 → 渠道 里选一个",
-            "noDefaultModel": "还没有默认模型：请到设置 → 渠道 里选一个，或在节点上单独选择",
+            "noDefaultImageModel": "还没有默认生图模型：请到设置 → 偏好设置 里选一个",
+            "setup": {
+                "cliMissing": "还没有安装 SolGrid CLI，装好并登录后才能生成",
+                "unavailable": "没能从 SolGrid 读取模型，可能还没有登录"
+            },
+            "noDefaultModel": "还没有默认模型：请到设置 → 偏好设置 里选一个，或在节点上单独选择",
             "generationFailedStatus": "生成失败（{{status}}）",
             "noOutputs": "平台没有返回产物",
             "referenceNotSaved": "参考图无法保存为本地资产，请重新上传",
@@ -1020,6 +1024,11 @@ export default {
         "description": "在 <canvas>SolGrid Canvas</canvas> 中生成、连接和重组 <content>图片、文字与图形</content>，让创作从单次生成变成连续推演。",
         "start": "开始使用",
         "openCanvas": "打开画布",
+        "setup": {
+            "cliMissing": "要生成图片和视频，还要安装 SolGrid CLI 并登录。",
+            "unavailable": "没能从 SolGrid 读取模型，可能还没有登录。",
+            "action": "查看步骤"
+        },
         "showcaseTitle": "沉淀每一次好结果",
         "showcaseDescription": "收藏稳定出图的提示词、参考风格和结果图片，让下一次创作从已有经验开始。",
         "viewPrompts": "查看提示词库"

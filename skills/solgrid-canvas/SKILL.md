@@ -14,6 +14,12 @@ The canvas runs on the user's computer. Everything below goes through the `solgr
 
 If no `canvas_*` tool is available, the server is not registered. In the solgrid-canvas folder run `node bin/solgrid-canvas.mjs install --agent claude` (or `codex`, `dsh`), then ask the user to restart you.
 
+## What this skill does not cover
+
+Searching TikTok, YouTube or the web, downloading a reference video and looking up data are not canvas tools. Use the `solgrid` skill for them. If you do not have it, tell the user and offer to install it from https://solgrid.ai/SKILL.md. Do not say it cannot be done, and do not write a scraper instead. These calls can cost money: give the estimate and wait for a yes.
+
+If a call fails with `solgrid_cli_missing`, the user needs `npm i -g @solgridai/cli` and then `solgrid login`. They sign in themselves.
+
 ## Choose a tool
 
 | To do this | Use |
@@ -60,6 +66,13 @@ canvas_run_nodes { projectId, nodeIds: ["f1"], provider, endpoint, maxCostSpark:
 canvas_wait_approval { approvalId }                   → runs (call again while pending)
 canvas_watch_run { runId }                            → outputs; the node is already updated
 ```
+
+**Make a new video from one that is doing well**
+
+1. Find candidates with the `solgrid` skill. Show the user a few with links and numbers, and let them pick one.
+2. Study it: save key frames and a shot list to `~/.solgrid-canvas/inbox`, then place them on the canvas as reference.
+3. Write a new script and new shots. Keep what makes it work, such as the hook, the pace and the order of shots. Do not copy its footage, words, people or brand.
+4. Lay out the new shots, generate first frames, and generate video once the user likes them.
 
 **Put local results on the canvas** (for example frames and notes from studying a video)
 

@@ -1,10 +1,12 @@
 import { ArrowRight } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "antd";
 import { useNavigate } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
 
 import { navigationTools } from "@/constant/navigation-tools";
+import { findSetupProblem, type SetupProblem } from "@/services/api/solgrid";
+import { useConfigStore } from "@/stores/use-config-store";
 
 function Highlighter({ action, color, children }: { action: "highlight" | "underline"; color: string; children?: ReactNode }) {
     return (
@@ -23,6 +25,15 @@ export default function IndexPage() {
     const { t } = useTranslation();
     const navigate = useNavigate();
     const [primaryTool] = navigationTools;
+    const openConfigDialog = useConfigStore((state) => state.openConfigDialog);
+    const [problem, setProblem] = useState<SetupProblem | null>(null);
+    useEffect(() => {
+        let alive = true;
+        void findSetupProblem().then((value) => alive && setProblem(value));
+        return () => {
+            alive = false;
+        };
+    }, []);
     return (
         <main className="relative h-full overflow-y-auto bg-background bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] text-fg-strong dark:bg-[radial-gradient(rgba(245,245,244,.18)_1px,transparent_1px)] dark:text-fg-strong">
             <section className="relative mx-auto min-h-[calc(100vh-4rem)] max-w-7xl overflow-hidden px-6">
@@ -41,6 +52,14 @@ export default function IndexPage() {
                             {t("home.openCanvas")}
                         </Button>
                     </div>
+                    {problem ? (
+                        <div className="mt-6 text-sm text-fg-muted">
+                            {t(`home.setup.${problem}`)}
+                            <Button type="link" size="small" onClick={() => openConfigDialog(false, "channels")}>
+                                {t("home.setup.action")}
+                            </Button>
+                        </div>
+                    ) : null}
                 </div>
             </section>
         </main>

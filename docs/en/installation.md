@@ -31,7 +31,15 @@ npm i -g @solgridai/cli
 solgrid login
 ```
 
-`solgrid login` opens a browser. Then open **Settings → Providers** in the canvas and choose a default image and video model.
+`solgrid login` opens a browser. Then open **Settings → Preferences** in the canvas and choose a default image and video model.
+
+## Let your agent search for videos and data
+
+The canvas skill covers the canvas only. To let your agent search TikTok and YouTube, or use other SolGrid tools, send it this:
+
+> Install the SolGrid skill by following https://solgrid.ai/SKILL.md.
+
+These tools use the same solgrid CLI and are charged by use.
 
 ## Install ffmpeg
 
