@@ -46,12 +46,16 @@ npm start
 
 如果想通过一个示例更直观的了解画布项目，可以导入 [示例项目](https://github.com/solgridai/solgrid-canvas/raw/refs/heads/main/web/public/examples/orveil.zip)。
 
-**要生成图片、视频和音频**，需要一个有余额的 [SolGrid](https://solgrid.ai) 账号：
+**要生成图片、视频和音频**，还要装 SolGrid CLI，并登录一个有余额的 [SolGrid](https://solgrid.ai) 账号。只装画布不能生成：
 
 ```bash
 npm i -g @solgridai/cli
 solgrid login
 ```
+
+**要让 Agent 搜 TikTok、YouTube 上的视频，或查别的资料**，再给它装上 SolGrid 技能。把这句话发给它：
+
+> 按 https://solgrid.ai/SKILL.md 安装 SolGrid 技能。
 
 **要重做视频里的一段**，还需要安装 ffmpeg。运行 `npm run doctor` 可以看到缺什么。
 

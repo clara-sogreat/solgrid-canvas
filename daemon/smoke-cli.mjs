@@ -65,6 +65,19 @@ try {
     const health = () => fetch("http://127.0.0.1:17394/health").then((response) => response.ok, () => false);
     for (let i = 0; i < 100 && !(await health()); i++) await new Promise((resolve) => setTimeout(resolve, 100));
     try {
+        // `start` 会先确认前端已构建；没构建过就跳过这几项，不在测试里触发构建
+        if (process.platform !== "win32" && fs.existsSync(path.join(ROOT, "web", "dist", ".canvas-version"))) {
+            const hint = () => run(["start", "--no-open"]).stdout;
+            check("start says how to turn on generation without the CLI", /npm i -g @solgridai\/cli/.test(hint()) && /solgrid login/.test(hint()));
+            const fake = path.join(BIN, "solgrid");
+            fs.writeFileSync(fake, '#!/bin/sh\n[ "$1" = "--version" ]\n', { mode: 0o755 });
+            const signedOut = hint();
+            check("start asks only for sign-in when the CLI is installed", /solgrid login/.test(signedOut) && !/npm i -g/.test(signedOut), signedOut);
+            fs.writeFileSync(fake, "#!/bin/sh\nexit 0\n", { mode: 0o755 });
+            const ready = hint();
+            check("start says nothing more when generation is ready", !/solgrid login|npm i -g/.test(ready), ready);
+            fs.rmSync(fake);
+        }
         const other = run(["stop"], { CANVAS_HOME: path.join(TMP, "other-home") });
         check("stop leaves a daemon with another data folder alone", other.status === 1 && (await health()), other.stdout + other.stderr);
         const stopped = run(["stop"]);

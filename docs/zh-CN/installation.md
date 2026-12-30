@@ -31,7 +31,15 @@ npm i -g @solgridai/cli
 solgrid login
 ```
 
-`solgrid login` 会打开浏览器。登录后，在画布的「配置 → 渠道」里选好默认的生图和生视频模型。
+`solgrid login` 会打开浏览器。登录后，在画布的「配置 → 偏好设置」里选好默认的生图和生视频模型。
+
+## 让 Agent 能搜视频和资料
+
+画布的技能只管画布本身。要让 Agent 搜 TikTok、YouTube 上的视频，或用 SolGrid 的其他工具，把这句话发给它：
+
+> 按 https://solgrid.ai/SKILL.md 安装 SolGrid 技能。
+
+这些工具也走上面装好的 solgrid CLI，按用量收费。
 
 ## 安装 ffmpeg
 

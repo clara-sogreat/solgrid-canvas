@@ -19,7 +19,7 @@ export type SolgridRun = {
     outputs?: SolgridOutput[] | null;
 };
 
-import { request } from "@/services/api/http";
+import { request, type DaemonApiError } from "@/services/api/http";
 
 export type SolgridSchema = { type?: string; properties?: Record<string, SolgridSchema>; required?: string[]; enum?: unknown[]; items?: SolgridSchema };
 
@@ -38,6 +38,18 @@ export type SolgridCatalog = { image: SolgridTool[]; video: SolgridTool[]; audio
 export async function listCatalog(refresh = false): Promise<SolgridCatalog> {
     const data = await request<{ catalog: SolgridCatalog }>(`/catalog${refresh ? "?refresh=1" : ""}`);
     return data.catalog || { image: [], video: [], audio: [] };
+}
+
+/** 生成还差哪一步：没装 CLI，或读不到模型（多半没登录）。能用就返回 null */
+export type SetupProblem = "cliMissing" | "unavailable";
+
+export async function findSetupProblem(): Promise<SetupProblem | null> {
+    try {
+        await listCatalog();
+        return null;
+    } catch (error) {
+        return (error as DaemonApiError)?.code === "solgrid_cli_missing" ? "cliMissing" : "unavailable";
+    }
 }
 
 export async function inspectTool(provider: string, endpoint: string): Promise<SolgridToolDetail> {

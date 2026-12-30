@@ -69,7 +69,7 @@ function forward(bin, args) {
 
 function probe(bin, args, timeout = 15_000) {
     const result = spawnSync(IS_WIN ? `${bin} ${args.join(" ")}` : bin, IS_WIN ? [] : args, { shell: IS_WIN, encoding: "utf8", timeout, windowsHide: true });
-    return { ok: result.status === 0, output: String(result.stdout || "").trim() };
+    return { ok: result.status === 0, output: String(result.stdout || "").trim(), timedOut: result.error?.code === "ETIMEDOUT" };
 }
 
 // 每项检查都带 id / 是否必需 / 修复命令，供人看也供 Agent 用（--json）
@@ -441,6 +441,17 @@ function requireNode() {
     return false;
 }
 
+// 画布打得开不等于能生成。启动后说清还差哪一步；whoami 要联网，超时不当成没登录
+function setupHint() {
+    if (!probe("solgrid", ["--version"], 5000).ok) {
+        log(L("To generate images, video and audio, also run:", "要生成图片、视频和音频，还要运行："));
+        log("  npm i -g @solgridai/cli\n  solgrid login");
+        return;
+    }
+    const login = probe("solgrid", ["whoami", "-j"], 8000);
+    if (!login.ok && !login.timedOut) log(L("To generate images, video and audio, sign in first: solgrid login", "要生成图片、视频和音频，先登录：solgrid login"));
+}
+
 // 一条命令打开画布：缺构建就先构建，已在运行就直接打开。
 // 只有交互式终端才自动开浏览器；Agent 和脚本里用 --open / --no-open 控制。
 async function start() {
@@ -455,6 +466,7 @@ async function start() {
         log(L(`SolGrid Canvas ${running.version} is already running: ${BASE_URL}`, `SolGrid Canvas ${running.version} 已在运行：${BASE_URL}`));
         if (running.version !== VERSION) log(L(`This copy is ${VERSION}. To use it, run \`npm run stop\` and start again.`, `当前代码是 ${VERSION}；要使用它，先运行 \`npm run stop\`，再重新启动。`));
         if (open) openBrowser(BASE_URL);
+        setupHint();
         return 0;
     }
     if (hasFlag("--detach")) {
@@ -466,12 +478,14 @@ async function start() {
         }
         log(L(`SolGrid Canvas ${VERSION} is running: ${BASE_URL}`, `SolGrid Canvas ${VERSION} 已启动：${BASE_URL}`));
         if (open) openBrowser(BASE_URL);
+        setupHint();
         return 0;
     }
     forward(process.execPath, [DAEMON]);
     if (await waitHealth()) {
         log(L(`\nSolGrid Canvas ${VERSION} is running: ${BASE_URL}\nPress Ctrl+C to stop.`, `\nSolGrid Canvas ${VERSION} 已启动：${BASE_URL}\n按 Ctrl+C 停止。`));
         if (open) openBrowser(BASE_URL);
+        setupHint();
     }
     return null;
 }

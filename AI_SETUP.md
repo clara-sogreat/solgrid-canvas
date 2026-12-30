@@ -22,10 +22,10 @@ Goal: the canvas is running, you are registered as its MCP client, and you have 
 |---|---|---|
 | Node.js 22.19 or later | `node -v` | https://nodejs.org or the user's version manager |
 | git | `git --version` | the system package manager |
-| solgrid CLI 0.7 or later, for generating | `solgrid --version` | `npm i -g @solgridai/cli` |
+| solgrid CLI 0.7 or later, for generating and searching | `solgrid --version` | `npm i -g @solgridai/cli` |
 | ffmpeg, for redoing part of a video | `ffmpeg -version` | macOS `brew install ffmpeg`, Windows `winget install Gyan.FFmpeg`, Debian/Ubuntu `sudo apt install ffmpeg` |
 
-Only Node.js and git are required to open the canvas. Ask the user before installing system packages.
+Only Node.js and git are required to open the canvas, but it cannot generate without the solgrid CLI. Install the CLI too, unless the user only wants to look around. Ask the user before installing system packages.
 
 ### 2. Get the code and start it
 
@@ -51,7 +51,13 @@ For any other MCP client, print the configuration and add it to that client:
 node bin/solgrid-canvas.mjs mcp-config
 ```
 
-### 4. Check the result
+### 4. Add the SolGrid skill
+
+The canvas skill covers the canvas only. To search TikTok and YouTube, or to use other SolGrid tools, you also need the SolGrid skill: install it by following https://solgrid.ai/SKILL.md. Skip this if you already have it.
+
+These tools can cost money. Tell the user the estimated cost before each use and wait for a yes.
+
+### 5. Check the result
 
 ```bash
 node bin/solgrid-canvas.mjs doctor --json
@@ -65,7 +71,7 @@ If `solgrid_login` is not ok, ask the user to run this themselves. It opens a br
 solgrid login
 ```
 
-### 5. Finish
+### 6. Finish
 
 New MCP tools appear after a restart. Ask the user to restart you, then call `canvas_list_projects`. An empty list is a pass.
 
@@ -74,6 +80,7 @@ Report in this form:
 - Canvas: address and version
 - MCP: registered and tested, or waiting for a restart
 - Generating: ready, or what the user still has to do
+- Searching: whether the SolGrid skill is installed
 - Optional: whether ffmpeg is installed
 - Next: open the address and choose **Open canvas**
 - For a more intuitive look at a canvas project, import the [example project](https://github.com/solgridai/solgrid-canvas/raw/refs/heads/main/web/public/examples/orveil.zip).

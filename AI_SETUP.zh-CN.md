@@ -22,10 +22,10 @@
 |---|---|---|
 | Node.js 22.19 或更高 | `node -v` | https://nodejs.org ，或用户在用的版本管理工具 |
 | git | `git --version` | 系统包管理器 |
-| solgrid CLI 0.7 或更高（生成时需要） | `solgrid --version` | `npm i -g @solgridai/cli` |
+| solgrid CLI 0.7 或更高（生成和搜索都要用） | `solgrid --version` | `npm i -g @solgridai/cli` |
 | ffmpeg（重做视频片段时需要） | `ffmpeg -version` | macOS `brew install ffmpeg`，Windows `winget install Gyan.FFmpeg`，Debian/Ubuntu `sudo apt install ffmpeg` |
 
-只打开画布的话，有 Node.js 和 git 就够。安装系统软件前先问用户。
+只打开画布的话，有 Node.js 和 git 就够，但不能生成。除非用户说只想看看，否则把 solgrid CLI 一起装上。安装系统软件前先问用户。
 
 ### 2. 下载并启动
 
@@ -51,7 +51,13 @@ node bin/solgrid-canvas.mjs install --agent claude   # 或 codex、dsh
 node bin/solgrid-canvas.mjs mcp-config
 ```
 
-### 4. 检查结果
+### 4. 装上 SolGrid 技能
+
+画布的技能只管画布本身。要搜 TikTok、YouTube 上的视频，或用 SolGrid 的其他工具，还需要 SolGrid 技能：按 https://solgrid.ai/SKILL.md 里的说明安装。已经装过就跳过。
+
+这些工具可能收费。每次使用前，先把预估费用告诉用户，等用户同意。
+
+### 5. 检查结果
 
 ```bash
 node bin/solgrid-canvas.mjs doctor --json
@@ -65,7 +71,7 @@ node bin/solgrid-canvas.mjs doctor --json
 solgrid login
 ```
 
-### 5. 收尾
+### 6. 收尾
 
 新的 MCP 工具要重启后才会出现。请用户重启你，然后调用一次 `canvas_list_projects`，返回空列表也算通过。
 
@@ -74,6 +80,7 @@ solgrid login
 - 画布：地址和版本
 - MCP：已注册并测试，或等待重启
 - 生成：可以用，或用户还需要做什么
+- 搜索：SolGrid 技能是否装好
 - 可选项：是否装了 ffmpeg
 - 下一步：打开地址，点「打开画布」
 - 如果想通过一个示例更直观的了解画布项目，可以导入 [示例项目](https://github.com/solgridai/solgrid-canvas/raw/refs/heads/main/web/public/examples/orveil.zip)。
