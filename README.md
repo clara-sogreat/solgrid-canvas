@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/logo.svg" width="96" alt="">
+
 # SolGrid Canvas
 
 **An open-source infinite canvas for making videos and animation with your own AI agent.**<br>

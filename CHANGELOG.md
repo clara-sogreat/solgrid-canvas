@@ -6,6 +6,7 @@ Notable changes to SolGrid Canvas. The Chinese file has the full detail for 0.5.
 
 ## Unreleased
 
++ [Changed] SolGrid Canvas has its own logo: the SolGrid star set into a sheet of canvas. It replaces the original project's triangle in the top bar, the browser tab and the README.
 + [Fixed] Generating without the solgrid CLI, or without signing in, now says which step is missing and opens the panel with the commands. It used to say only that there was no default model. When the default model is what is missing, it opens **Preferences**, where you can choose one, instead of pointing to **Providers**.
 
 + [Added] The home page and `npm start` remind you to install the solgrid CLI and sign in before generating.
